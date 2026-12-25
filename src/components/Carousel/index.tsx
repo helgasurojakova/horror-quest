@@ -11,9 +11,10 @@ import { CaroselDataItem } from '@/types'
 
 interface Props {
   data: CaroselDataItem[]
+  questTitle: string
 }
 
-const Carousel: FC<Props> = ({ data }) => {
+const Carousel: FC<Props> = ({ data, questTitle }) => {
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperCore | null>(null)
 
   return (
@@ -37,7 +38,7 @@ const Carousel: FC<Props> = ({ data }) => {
           >
             <Image
               src={`/${item.name}`}
-              alt={`Slide ${index}`}
+              alt={`${questTitle} — фото ${index + 1}`}
               width={0}
               height={0}
               sizes="100vw"
@@ -58,7 +59,7 @@ const Carousel: FC<Props> = ({ data }) => {
           <SwiperSlide key={index} style={{ cursor: 'pointer' }}>
             <Image
               src={`/${item.name}`}
-              alt={`Slide ${index}`}
+              alt=""
               width={0}
               height={0}
               sizes="100vw"

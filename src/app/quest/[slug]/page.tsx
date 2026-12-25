@@ -11,17 +11,33 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const quest = quests.find((item) => item.key === params.slug && item.status === 'active')
   if (!quest) notFound()
   const url = '/quest/' + quest.key
-  const title = quest.title + ' — Клуб квестов Калининград'
+  const title = quest.title + ' — Клуб квестов в Калининграде'
+  const price = quest.previewData.find((item) => item.key === 'price')?.value
+  const players = quest.previewData.find((item) => item.key === 'playersCount')?.value
+  const guests = quest.previewData.find((item) => item.key === 'guestsCount')?.value
+  const group = players ? players.replace(/\s*–\s*/g, '–') + ' игроков' : guests && 'до ' + guests
+  const details = [group, price].filter(Boolean).join(', ')
+  const description = [
+    quest.title + ' в Калининграде' + (details ? ' — ' + details : '') + '.',
+    quest.seoSummary ?? quest.intro,
+  ].filter(Boolean).join(' ')
+  const image = 'https://questkaliningrad.ru/' + quest.key + '.jpg'
   return {
     title,
-    description: quest.intro,
+    description,
     alternates: { canonical: url },
     openGraph: {
       title,
-      description: quest.intro,
+      description,
       url,
-      images: ['/' + quest.key + '.jpg'],
+      images: [{ url: image, alt: quest.title + ' — Клуб квестов' }],
       type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [image],
     },
   }
 }
@@ -92,7 +108,7 @@ export default function Quest({ params }: { params: { slug: string } }) {
       >
         <div className="flex 2xl:gap-16 xl:gap-12 md:gap-8 gap-8 xl:flex-row md:flex-col flex-col">
           <div className="xl:w-1/2">
-            <Carousel data={quest?.carouselData ?? []} />
+            <Carousel data={quest.carouselData} questTitle={quest.title} />
           </div>
           <div className="xl:w-1/2">
             {quest?.data.map((i) => {

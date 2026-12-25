@@ -5,6 +5,7 @@ import localFont from 'next/font/local'
 import './globals.css'
 import { Suspense } from 'react'
 import { Metrika } from '@/components/Metrika'
+import { contacts } from '@/config'
 
 const rubik = localFont({ src: '../fonts/rubik.ttf', weight: '400', display: 'swap' })
 
@@ -29,11 +30,27 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <body className={rubik.className}>
-        <main className="bg-neutral-800 w-full">
+        <div className="bg-neutral-800 w-full">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'LocalBusiness',
+            name: 'Клуб квестов',
+            url: 'https://questkaliningrad.ru/',
+            ...(contacts.phone && { telephone: '+' + contacts.phone }),
+            ...(contacts.email && { email: contacts.email }),
+            ...(contacts.adderss && {
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: contacts.adderss.replace(/,\s*Калининград\s*$/i, ''),
+                addressLocality: 'Калининград',
+                addressCountry: 'RU',
+              },
+            }),
+          }).replace(/</g, '\\u003c') }} />
           <Header />
           {children}
           <Footer />
-        </main>
+        </div>
         <Suspense>
           <Metrika />
         </Suspense>

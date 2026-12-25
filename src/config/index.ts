@@ -1,6 +1,7 @@
 export const quests = [
   {
     key: 'shapito',
+    seoSummary: 'Раскройте тайну исчезновения цирковой труппы в хоррор-квесте с актёрами.',
     status: 'active',
     title: 'Шапито',
     type: 'Квест',
@@ -58,6 +59,7 @@ export const quests = [
   },
   {
     key: 'amok',
+    seoSummary: 'Хоррор-квест с элементами перформанса об эксперименте доктора Марина.',
     status: 'active',
     title: 'АМОК',
     type: 'Квест',
@@ -118,6 +120,7 @@ export const quests = [
   },
   {
     key: 'fortuneteller',
+    seoSummary: 'Мистический квест в заброшенной усадьбе гадалки Софии.',
     status: 'active',
     title: 'Гадалка',
     type: 'Квест',
@@ -184,6 +187,7 @@ export const quests = [
   },
   {
     key: 'cinema',
+    seoSummary: 'Хоррор-кинотеатр с актёрами и спецэффектами во время сеанса.',
     status: 'active',
     title: 'Финальный просмотр',
     type: '',
@@ -250,6 +254,7 @@ export const quests = [
   },
   {
     key: 'observation',
+    seoSummary: 'Наблюдайте за игрой друзей на большом экране или отметьте день рождения.',
     status: 'active',
     title: 'Комната просмотров',
     type: '',
