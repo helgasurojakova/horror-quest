@@ -1,10 +1,10 @@
 'use client'
 import React, { FC } from 'react'
-import { Rubik_Mono_One } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Quest } from '@/types'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 
-const rubikMono = Rubik_Mono_One({ weight: ['400'], subsets: ['latin'] })
+const rubikMono = localFont({ src: '../../fonts/rubik-mono-one.ttf', weight: '400', display: 'swap' })
 
 interface Props {
   data: Quest
@@ -12,24 +12,10 @@ interface Props {
 
 const Card: FC<Props> = (props) => {
   const { data } = props
-  const router = useRouter()
-
   const isActive = data.status === 'active'
 
-  const redirectToQuest = () => {
-    if (isActive) {
-      router.push(`quest/${data.key}`)
-    }
-  }
-
-  return (
-    <div
-      onClick={() => redirectToQuest()}
-      className="quest-card relative
-      2xl:w-3/12 w-full
-      lg:h-full h-fit
-      "
-    >
+  const content = (
+    <>
       <div
         style={{ backgroundImage: `url(/${data.key}.jpg)` }}
         className={`${isActive && 'cursor-pointer'} card-image relative
@@ -38,11 +24,11 @@ const Card: FC<Props> = (props) => {
         lg:h-full h-80`}
       >
         <div className="inside-card w-full absolute bottom-0">
-          <h1
+          <h2
             className={`${rubikMono.className} title-holder p-4 bg-neutral-800 bg-opacity-70`}
           >
             {data.title}
-          </h1>
+          </h2>
           {isActive && (
             <div className="intro-holder static lg:block overflow-hidden hidden">
               <p className="p-4 text-sm leading-relaxed bg-neutral-800 bg-opacity-70">
@@ -59,7 +45,14 @@ const Card: FC<Props> = (props) => {
           </p>
         </div>
       )}
-    </div>
+    </>
+  )
+
+  const className = 'quest-card relative 2xl:w-3/12 w-full lg:h-full h-fit'
+  return isActive ? (
+    <Link href={'/quest/' + data.key} className={className}>{content}</Link>
+  ) : (
+    <div className={className}>{content}</div>
   )
 }
 

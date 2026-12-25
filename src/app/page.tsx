@@ -1,8 +1,11 @@
-import { Rubik_Mono_One } from 'next/font/google'
+import type { Metadata } from 'next'
+import localFont from 'next/font/local'
 import { quests } from '@/config'
 import Card from '@/components/Card'
 
-const rubikMono = Rubik_Mono_One({ weight: ['400'], subsets: ['latin'] })
+export const metadata: Metadata = { alternates: { canonical: '/' } }
+
+const rubikMono = localFont({ src: '../fonts/rubik-mono-one.ttf', weight: '400', display: 'swap' })
 
 export default function Home() {
   const generateTickersItems = (count: number) => {

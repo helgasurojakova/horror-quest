@@ -1,12 +1,34 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import React from 'react'
 import { quests } from '@/config'
-import { Rubik_Mono_One } from 'next/font/google'
+import localFont from 'next/font/local'
 import Carousel from '@/components/Carousel'
 
-const rubikMono = Rubik_Mono_One({ weight: ['400'], subsets: ['latin'] })
+const rubikMono = localFont({ src: '../../../fonts/rubik-mono-one.ttf', weight: '400', display: 'swap' })
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const quest = quests.find((item) => item.key === params.slug && item.status === 'active')
+  if (!quest) notFound()
+  const url = '/quest/' + quest.key
+  const title = quest.title + ' — Клуб квестов Калининград'
+  return {
+    title,
+    description: quest.intro,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description: quest.intro,
+      url,
+      images: ['/' + quest.key + '.jpg'],
+      type: 'website',
+    },
+  }
+}
 
 export default function Quest({ params }: { params: { slug: string } }) {
-  const quest = quests.find((el) => el.key === params.slug)
+  const quest = quests.find((el) => el.key === params.slug && el.status === 'active')
+  if (!quest) notFound()
 
   return (
     <main className="bg-neutral-800 w-full">

@@ -7,12 +7,12 @@ import tiktok from '@/assets/tiktok.svg'
 import vk from '@/assets/vk.svg'
 import whatsapp from '@/assets/whatsapp.svg'
 import { formatPhoneNumber } from '@/helpers'
-import { Rubik_Mono_One } from 'next/font/google'
+import localFont from 'next/font/local'
 import Image from 'next/image'
 import Link from 'next/link'
 import { contacts } from '@/config'
 
-const rubikMono = Rubik_Mono_One({ weight: ['400'], subsets: ['latin'] })
+const rubikMono = localFont({ src: '../../fonts/rubik-mono-one.ttf', weight: '400', display: 'swap' })
 
 export default function Header() {
   const [isExpanded, setExpanded] = useState(false)

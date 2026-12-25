@@ -1,18 +1,25 @@
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import type { Metadata } from 'next'
-import { Rubik } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { Suspense } from 'react'
 import { Metrika } from '@/components/Metrika'
-import Script from 'next/script'
 
-const rubik = Rubik({ subsets: ['latin'] })
+const rubik = localFont({ src: '../fonts/rubik.ttf', weight: '400', display: 'swap' })
 
-// export const metadata: Metadata = {
-//   title: 'Клуб квестов Калининград',
-//   description: 'Погрузитесь в захватывающие приключения с лучшими перформанс хоррор квестами для всей семьи в Калининграде! Ощутите незабываемые эмоции!',
-// }
+export const metadata: Metadata = {
+  metadataBase: new URL('https://questkaliningrad.ru'),
+  title: 'Клуб квестов Калининград',
+  description: 'Квесты в Калининграде. Выберите хоррор квест с актёрами, узнайте цены и возрастные ограничения.',
+  openGraph: {
+    title: 'Клуб квестов Калининград',
+    description: 'Хоррор квесты в Калининграде. Описания, фотографии и цены.',
+    url: '/',
+    images: ['/main.jpg'],
+    type: 'website',
+  },
+}
 
 export default function RootLayout({
   children,
@@ -20,33 +27,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <title>Клуб квестов Калининград</title>
-        <meta
-          name="description"
-          content="Квесты в Калининграде для всей семьи. Погрузитесь в захватывающие приключения с лучшими перформанс хоррор квестами Калининграда! Ощутите незабываемые эмоции!"
-        />
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {/* <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" /> */}
-        <meta property="og:title" content="Клуб квестов Калининград" />
-        <meta property="og:type" content="website" />
-        <meta
-          property="og:image"
-          content="https://questkaliningrad.ru/main.jpg"
-        />
-        <meta property="og:url" content="https://questkaliningrad.ru/" />
-        <meta property="og:site_name" content="questkaliningrad.ru" />
-        <meta
-          property="og:description"
-          content="Квесты в Калининграде для всей семьи. Погрузитесь в захватывающие приключения с лучшими перформанс хоррор квестами Калининграда! Ощутите незабываемые эмоции!"
-        />
-        <meta
-          name="keywords"
-          content="квесты, Калининград, хоррор квесты, приключения, развлечения, игры, тимбилдинг, командные игры, адреналин, решение головоломок, поиск выхода, тайны, загадки, интеллектуальные игры, развивающие игры, приключенческие игры, командная работа, ужасы, триллер, экстрим, испытание, выживание, зловещий, загадочный, темный, интрига, ужасающий, напряжение"
-        />
-      </head>
+    <html lang="ru">
       <body className={rubik.className}>
         <main className="bg-neutral-800 w-full">
           <Header />

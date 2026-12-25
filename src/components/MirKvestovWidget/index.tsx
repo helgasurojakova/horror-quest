@@ -1,9 +1,9 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Rubik_Mono_One } from 'next/font/google'
+import localFont from 'next/font/local'
 
-const rubikMono = Rubik_Mono_One({ weight: ['400'], subsets: ['latin'] })
+const rubikMono = localFont({ src: '../../fonts/rubik-mono-one.ttf', weight: '400', display: 'swap' })
 
 export default function MirKvestovWidget() {
   return (
